@@ -450,7 +450,7 @@ function renderIssues(){
     <div class="issue-actions"><button class="open" onclick="showIssueDetail(${x.id})">Ver ficha y contenido →</button><button class="edit-link" onclick="openModal(${x.id})">Editar datos</button></div>
    </div></article>`;
  }).join('')||'<div class="empty">No hay ejemplares que coincidan con la búsqueda. Prueba con otro autor, año o término.</div>';
- document.querySelector('#indexTable tbody').innerHTML=Object.values(records).sort((a,b)=>a.id-b.id).map(x=>`<tr style="border-top:1px solid var(--line)"><td style="padding:9px">${String(x.id).padStart(2,'0')}</td><td style="padding:9px">${esc(x.year||'—')}</td><td style="padding:9px">${esc((x.volume+' '+x.number).trim()||'Por completar')}</td><td style="padding:9px">${hasMaterial(x)?'Material cargado':'Pendiente'}</td></tr>`).join('');
+ if(document.querySelector('#indexTable tbody')) document.querySelector('#indexTable tbody').innerHTML=Object.values(records).sort((a,b)=>a.id-b.id).map(x=>`<tr style="border-top:1px solid var(--line)"><td style="padding:9px">${String(x.id).padStart(2,'0')}</td><td style="padding:9px">${esc(x.year||'—')}</td><td style="padding:9px">${esc((x.volume+' '+x.number).trim()||'Por completar')}</td><td style="padding:9px">${hasMaterial(x)?'Material cargado':'Pendiente'}</td></tr>`).join('');
 }
 
 function closeIssueDetail(){document.getElementById('detailBack').classList.remove('show')}
