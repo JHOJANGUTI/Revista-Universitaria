@@ -1163,6 +1163,10 @@ window.ENTREPAGINAS_SUPABASE_KEY = "sb_publishable_nSFM_82KXr0SNw4hGQBy8w_pJyaKj
     if (titulo && titulo.innerHTML.indexOf('Entre') !== -1) {
       titulo.innerHTML = 'Revista<br>Universitaria';
     }
+    var subtitulo = document.querySelector('.hero p');
+    if (subtitulo && subtitulo.innerHTML.indexOf('<em>') !== -1) {
+      subtitulo.innerHTML = 'Catálogo de la Revista de la Universidad Nacional de San Agustín (1926–1958).';
+    }
   }, 500);
 </script>
 </body></html>
