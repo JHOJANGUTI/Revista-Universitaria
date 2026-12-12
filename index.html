@@ -324,11 +324,11 @@ body:not(.admin-mode) .note{ }
 
 </style></head>
 <body>
-<header class="top"><div><div class="brand">ENTRE PÁGINAS</div><small>MEMORIA INTELECTUAL · PATRIMONIO DOCUMENTAL</small></div>
+<header class="top"><div><div class="brand">REVISTA UNIVERSITARIA</div><small>MEMORIA INTELECTUAL · PATRIMONIO DOCUMENTAL</small></div>
 <nav class="site-nav"><a href="#inicio" data-page="inicio" class="nav-active">Inicio</a><a href="#proyecto" data-page="proyecto">El proyecto</a><a href="#universidad" data-page="universidad">La UNSA</a><a href="#comunidad" data-page="comunidad">Comunidad</a><a href="#trayectoria" data-page="trayectoria">Trayectoria</a><a href="#catalogo" data-page="catalogo">Ejemplares</a><a href="#indice" data-page="indice">Índice propio</a></nav><div class="actions"><button class="btn light" onclick="document.getElementById('backupIn').click()">Importar respaldo</button><button class="btn light" onclick="exportBackup()">Descargar respaldo</button><button class="btn" onclick="window.print()">Imprimir / PDF</button><input id="backupIn" type="file" accept=".json,.gz,application/json,application/gzip" hidden onchange="importBackup(event)"></div></header>
 <div class="wrap visual-global-tools"><button type="button" onclick="openBackgroundEditor()">Personalizar fondo</button></div>
 <main class="wrap">
-<div id="homeView" class="page-view page-visible"><section class="hero"><div><div class="kicker">Universidad Nacional de San Agustín · Arequipa, Perú</div><h1>Entre<br>páginas</h1><div class="sub">Memoria intelectual y patrimonio documental</div><p>Catálogo histórico y documental de la <i>Catálogo de la Revista de la Universidad Nacional de San Agustín</i>, 1926–1958.</p><p class="muted">Tres décadas de pensamiento universitario arequipeño, reunidas para su estudio y consulta.</p></div><div class="art"><div class="seal">UNIVERSIDAD NACIONAL<br>DE SAN AGUSTÍN</div><div class="building"></div></div></section>
+<div id="homeView" class="page-view page-visible"><section class="hero"><div><div class="kicker">Universidad Nacional de San Agustín · Arequipa, Perú</div><h1>Revista<br>Universitaria</h1><div class="sub">Memoria intelectual y patrimonio documental</div><p>Catálogo histórico y documental de la <i>Catálogo de la Revista de la Universidad Nacional de San Agustín</i>, 1926–1958.</p><p class="muted">Tres décadas de pensamiento universitario arequipeño, reunidas para su estudio y consulta.</p></div><div class="art"><div class="seal">UNIVERSIDAD NACIONAL<br>DE SAN AGUSTÍN</div><div class="building"></div></div></section>
 <div class="stats"><div class="stat"><b>39</b><span>Ejemplares de la colección</span></div><div class="stat"><b>1926</b><span>Primer año registrado</span></div><div class="stat"><b>1958</b><span>Último año registrado</span></div></div>
 <<section class="section" id="presentacion">
   <div class="section-title"><span class="num">01</span><h2>Presentación</h2></div>
@@ -404,15 +404,15 @@ body:not(.admin-mode) .note{ }
 <div class="view-heading" data-number="07"><span>Agradecimientos</span><button type="button" onclick="showPage('inicio')">← Volver al inicio</button></div>
 <div class="section-title"><span class="num">06</span><h2>Agradecimientos</h2></div>
 <p class="muted">Ningún catálogo se hace solo. Este espacio reconoce a las personas e instituciones que, con su apoyo, su guía y su trabajo, hicieron posible rescatar la memoria escrita de nuestra Alma Mater.</p>
-<div class="gratitude-content" id="gratitudeContent" style="line-height: 1.7; max-width: 720px;">
+<div class="gratitude-content" id="gratitudeContentFixed" style="line-height: 1.7; max-width: 720px;">
   <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">Este catálogo nace de un trabajo de búsqueda, lectura y organización de la Revista de la Universidad Nacional de San Agustín. Tras cada ficha hay horas de estudio y un mismo fin, el cual es cuidar la memoria de nuestra universidad.</p>
   <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">Agradecemos a nuestras autoridades agustinas, por su apoyo institucional. A nuestras docentes, por su guía y su rigor. A la Escuela Profesional de Historia, que nos enseñó a leer el pasado con método y respeto por sus fuentes.</p>
   <p style="margin: 0 0 16px 0; text-indent: 0; text-align: left;">Agradecemos también a quienes guardaron estos ejemplares durante décadas. Su cuidado evitó que esta memoria se perdiera.</p>
   <p style="margin: 0 0 22px 0; text-indent: 0; text-align: left;">Y a los autores que escribieron en estas páginas, recalcar que cada nueva lectura devuelve su voz al presente.</p>
-  <p style="margin: 0; text-indent: 0; text-align: left; font-style: italic;"><strong>— El equipo de catalogación</strong></p>
+  <p style="margin: 0; text-indent: 0; text-align: left;"><strong>— Equipo de catalogación</strong></p>
 </div>
 </section>
-</main><footer><div style="font-size:24px;letter-spacing:.16em">ENTRE PÁGINAS</div><p>Revista de la Universidad Nacional de San Agustín · 1926–1958</p><small>CATÁLOGO HISTÓRICO Y DOCUMENTAL · AREQUIPA, PERÚ</small></footer>
+</main><footer><div style="font-size:24px;letter-spacing:.16em">Revista Universitaria</div><p>Revista de la Universidad Nacional de San Agustín · 1926–1958</p><small>CATÁLOGO HISTÓRICO Y DOCUMENTAL · AREQUIPA, PERÚ</small></footer>
 
 <div class="detail-back" id="detailBack" onclick="if(event.target===this)closeIssueDetail()">
  <div class="detail-panel">
@@ -441,7 +441,7 @@ body:not(.admin-mode) .note{ }
 <div class="modalfoot"><button class="btn dark" onclick="deleteFiles()">Quitar archivos de esta ficha</button><div class="actions"><button class="btn light" onclick="closeModal()">Cancelar</button><button class="btn" onclick="saveIssue()">Guardar ficha</button></div></div>
 </div></div>
 <script>
-const DB='entrePaginasDB', STORE='issues';let db,active=1,records={};
+const DB='RevistaUniversitariaDB', STORE='issues';let db,active=1,records={};
 function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id'});r.onsuccess=()=>{db=r.result;resolve()};r.onerror=()=>reject(r.error)})}
 function getAll(){return new Promise((resolve,reject)=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 function put(x){return new Promise((resolve,reject)=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).put(x);r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
@@ -532,7 +532,7 @@ async function exportBackup(){
  if(window.showSaveFilePicker){
   try{
    pickerPromise=window.showSaveFilePicker({
-    suggestedName:'respaldo_entre_paginas.json',
+    suggestedName:'respaldo_Revista_Universitaria.json',
     types:[{description:'Respaldo del catálogo',accept:{'application/json':['.json']}}]
    });
   }catch(e){pickerPromise=Promise.reject(e)}
@@ -606,14 +606,14 @@ async function exportBackup(){
    yield 'null';
   }
 
-  const dynamicRaw=localStorage.getItem('entrePaginas_dynamicSectionText_v1')||'{}';
+  const dynamicRaw=localStorage.getItem('RevistaUniversitaria_dynamicSectionText_v1')||'{}';
   let dynamic;
   try{dynamic=JSON.parse(dynamicRaw)}catch(e){throw new Error('No se pudieron leer los textos editados: '+e.message)}
   const payload={
-   app:'Entre páginas',version:7,createdAt:new Date().toISOString(),
+   app:'RevistaUniversitaria',version:7,createdAt:new Date().toISOString(),
    records:source,pages:exportPageContent(),sectionTitles:readSectionTitles(),
    dynamicSectionText:dynamic,visualSettings:readVisualSettings(),
-   gratitudeContent:localStorage.getItem('entrePaginas_gratitudeContent_v1')||''
+   gratitudeContent:localStorage.getItem('RevistaUniversitaria_gratitudeContent_v1')||''
   };
 
   let handle=null;
@@ -659,14 +659,14 @@ async function importBackup(ev){
    raw=await new Response(file.stream().pipeThrough(new DecompressionStream('gzip'))).text();
   }else raw=await file.text();
   const data=JSON.parse(raw);
-  if(data.app!=='Entre páginas'||!Array.isArray(data.records))throw Error('El archivo no tiene el formato de respaldo de este catálogo.');
+  if(data.app!=='Revista Universitaria'||!Array.isArray(data.records))throw Error('El archivo no tiene el formato de respaldo de este catálogo.');
   for(const x of data.records){
    for(const k of ['cover','reviewFile','indexFile'])if(x[k]?.data)x[k]=from64(x[k]);
    records[x.id]=x;await put(x);
   }
   if(data.pages)importPageContent(data.pages);
   if(data.sectionTitles)localStorage.setItem(sectionTitleKey,JSON.stringify(data.sectionTitles));
-  if(data.dynamicSectionText)localStorage.setItem('entrePaginas_dynamicSectionText_v1',JSON.stringify(data.dynamicSectionText));
+  if(data.dynamicSectionText)localStorage.setItem('RevistaUniversitaria_dynamicSectionText_v1',JSON.stringify(data.dynamicSectionText));
   if(data.visualSettings)localStorage.setItem(visualStoreKey,JSON.stringify(data.visualSettings));
   if(typeof data.gratitudeContent==='string')localStorage.setItem('entrePaginas_gratitudeContent_v1',data.gratitudeContent);
   applyVisualSettings();applySectionTitles();restoreDynamicSectionText();restoreGratitudeContent();renderIssues();renderOwnIndex();
