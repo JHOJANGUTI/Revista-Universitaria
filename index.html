@@ -1156,6 +1156,13 @@ window.ENTREPAGINAS_SUPABASE_KEY = "sb_publishable_nSFM_82KXr0SNw4hGQBy8w_pJyaKj
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',waitReady);else waitReady();
 })();
-
+</script>
+<script>
+  setInterval(function() {
+    var titulo = document.querySelector('.hero h1');
+    if (titulo && titulo.innerHTML.indexOf('Entre') !== -1) {
+      titulo.innerHTML = 'Revista<br>Universitaria';
+    }
+  }, 500);
 </script>
 </body></html>
