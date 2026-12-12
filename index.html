@@ -455,10 +455,10 @@ function renderIssues(){
  let arr=Object.values(records).filter(x=>{
   let hay=[x.year,x.number,x.title,x.volume,x.date,x.place,x.period,x.notes,x.review,x.indexText].join(' ').toLocaleLowerCase('es');
   let ok=hay.includes(q);
-  return ok&&(f==='all'||(f==='ready'?hasMaterial(x):!hasMaterial(x)));
+  return ok && hasMaterial(x) && (f==='all'||(f==='ready'?hasMaterial(x):!hasMaterial(x)));
  });
  arr.sort((a,b)=>sort==='asc'?a.id-b.id:b.id-a.id);
- document.getElementById('resultCount').textContent=`${arr.length} de 39 registros`;
+ document.getElementById('resultCount').textContent=`${arr.length} ejemplares publicados`;
  document.getElementById('issueGrid').innerHTML=arr.map(x=>{
   let ready=hasMaterial(x);
   let date=x.date||'Fecha no consignada';
