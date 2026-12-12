@@ -328,37 +328,82 @@ body:not(.admin-mode) .note{ }
 <nav class="site-nav"><a href="#inicio" data-page="inicio" class="nav-active">Inicio</a><a href="#proyecto" data-page="proyecto">El proyecto</a><a href="#universidad" data-page="universidad">La UNSA</a><a href="#comunidad" data-page="comunidad">Comunidad</a><a href="#trayectoria" data-page="trayectoria">Trayectoria</a><a href="#catalogo" data-page="catalogo">Ejemplares</a><a href="#indice" data-page="indice">Índice propio</a></nav><div class="actions"><button class="btn light" onclick="document.getElementById('backupIn').click()">Importar respaldo</button><button class="btn light" onclick="exportBackup()">Descargar respaldo</button><button class="btn" onclick="window.print()">Imprimir / PDF</button><input id="backupIn" type="file" accept=".json,.gz,application/json,application/gzip" hidden onchange="importBackup(event)"></div></header>
 <div class="wrap visual-global-tools"><button type="button" onclick="openBackgroundEditor()">Personalizar fondo</button></div>
 <main class="wrap">
-<div id="homeView" class="page-view page-visible"><section class="hero"><div><div class="kicker">Universidad Nacional de San Agustín · Arequipa, Perú</div><h1>Entre<br>páginas</h1><div class="sub">Memoria intelectual y patrimonio documental</div><p>Catálogo histórico y documental de la <i>Revista de la Universidad Nacional de San Agustín</i>, 1926–1958.</p><p class="muted">Una colección de 39 ejemplares organizada para facilitar su consulta y poner en valor su contenido.</p></div><div class="art"><div class="seal">UNIVERSIDAD NACIONAL<br>DE SAN AGUSTÍN</div><div class="building"></div></div></section>
+<div id="homeView" class="page-view page-visible"><section class="hero"><div><div class="kicker">Universidad Nacional de San Agustín · Arequipa, Perú</div><h1>Entre<br>páginas</h1><div class="sub">Memoria intelectual y patrimonio documental</div><p>Catálogo histórico y documental de la <i>Catálogo de la Revista de la Universidad Nacional de San Agustín</i>, 1926–1958.</p><p class="muted">Tres décadas de pensamiento universitario arequipeño, reunidas para su estudio y consulta.</p></div><div class="art"><div class="seal">UNIVERSIDAD NACIONAL<br>DE SAN AGUSTÍN</div><div class="building"></div></div></section>
 <div class="stats"><div class="stat"><b>39</b><span>Ejemplares de la colección</span></div><div class="stat"><b>1926</b><span>Primer año registrado</span></div><div class="stat"><b>1958</b><span>Último año registrado</span></div></div>
-<section class="section" id="presentacion"><div class="section-title"><span class="num">01</span><h2>Presentación</h2></div><div class="introgrid"><p>Las revistas universitarias son fuentes importantes para conocer la vida académica, intelectual y cultural de una institución. Sus páginas conservan artículos, investigaciones, opiniones y aportes que permiten acercarnos a los intereses de distintas épocas.</p><p>Este catálogo reúne 39 ejemplares de la <i>Revista de la Universidad Nacional de San Agustín</i>, publicados entre 1926 y 1958. Cada ficha permitirá consultar los datos bibliográficos, la reseña y el índice del número correspondiente, junto con la imagen de su portada original.</p></div><p class="note">Esta página es una plantilla de trabajo. Los datos que faltan se completan desde cada ficha; no se han inventado fechas, títulos ni contenidos de los ejemplares.</p></section></div>
+<<section class="section" id="presentacion">
+  <div class="section-title"><span class="num">01</span><h2>Presentación</h2></div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 36px; margin-top: 18px; line-height: 1.65;">
+    <div>
+      <p style="margin-top: 0;">Las revistas universitarias son fuentes clave para la historia intelectual. En ellas quedan las ideas, los métodos y los debates que dieron forma a la vida académica de una institución.</p>
+      <p style="margin-bottom: 0;">La Revista de la Universidad Nacional de San Agustín recoge más de treinta años de esa producción. Sus páginas permiten seguir los temas que ocuparon a la comunidad agustina y su diálogo con la región y el país.</p>
+    </div>
+    <div>
+      <p style="margin-top: 0;">Este catálogo reúne 39 ejemplares publicados entre 1926 y 1958. Cada ficha ofrece los datos bibliográficos, una reseña, el índice y la portada original del número.</p>
+      <p style="margin-bottom: 0;">Su propósito es facilitar la consulta a investigadores y estudiantes, y poner en valor un patrimonio documental esencial para la historia de Arequipa.</p>
+    </div>
+  </div>
+  <p class="note" style="margin-top: 24px;">No es solo un catálogo, sino es una invitación a leer el pasado y entender la realidad de los diversos periodos.</p>
+</section>
+</div>
 
 <section class="section page-view" id="proyecto"><div class="view-heading" data-number="01"><span>Conoce el proyecto</span><button type="button" onclick="showPage('inicio')">← Volver al inicio</button></div>
  <div class="section-title"><span class="num">01</span><h2>Conoce el proyecto</h2></div>
- <p class="muted" style="max-width:780px">Antes de recorrer los ejemplares, conoce por qué se elaboró este catálogo, qué busca aportar y cómo se organizó el trabajo documental.</p>
+ <p class="muted" style="max-width:780px">Conozca el origen, el propósito y el método de este catálogo antes de recorrer la colección.</p>
  <div class="storygrid">
-  <article class="storycard"><span class="tag">Origen</span><h3>¿Cómo nació este trabajo?</h3><p>Este catálogo surge del trabajo de identificación, revisión y organización de una colección de 39 ejemplares de la revista universitaria.</p><details><summary>Leer más</summary><p>La propuesta busca reunir en un solo espacio los datos bibliográficos, las reseñas y los índices que se han preparado para cada número. Así, materiales que pueden encontrarse dispersos podrán consultarse de manera ordenada.</p></details></article>
-  <article class="storycard"><span class="tag">Propósito</span><h3>¿Para qué hacemos este catálogo?</h3><p>Facilitar la consulta de la colección y ayudar a reconocer su contenido y valor como fuente para la historia de la universidad y de Arequipa.</p><details><summary>Leer más</summary><p>El catálogo no reemplaza a los ejemplares originales: funciona como una guía para identificarlos, conocer sus temas, ubicar autores y orientar futuras consultas e investigaciones.</p></details></article>
-  <article class="storycard"><span class="tag">Método</span><h3>¿Cómo se organizó?</h3><p>Los números se presentan cronológicamente y cada uno cuenta con una ficha propia.</p><details><summary>Leer más</summary><p>La ficha reúne los datos bibliográficos disponibles, la portada original, la reseña descriptiva y el índice de contenido. Se procura respetar la información que aparece en cada ejemplar y señalar cualquier dato que requiera comprobación.</p></details></article>
+  <article class="storycard"><span class="tag">Origen</span><h3>¿Cómo nació este trabajo?</h3><p>Este catálogo surge del trabajo de identificación, revisión y organización de una colección de ejemplares de la revista universitaria.</p><details><summary>Leer más</summary><p>La propuesta busca reunir en un solo espacio los datos bibliográficos y reseñas que se han preparado para cada número. Así, materiales que pueden encontrarse dispersos podrán consultarse de manera ordenada.</p></details></article>
+  <article class="storycard"><span class="tag">Propósito</span><h3>¿Para qué hacemos este catálogo?</h3><p>Facilitar la consulta de la colección y ayudar a reconocer su contenido y valor como fuente para la historia de la universidad y de Arequipa.</p><details><summary>Leer más</summary><p>El catálogo no reemplaza a los ejemplares originales, sino funciona como una guía para identificarlos, conocer sus temas, ubicar autores y orientar futuras consultas e investigaciones.</p></details></article>
+  <article class="storycard"><span class="tag">Método</span><h3>¿Cómo se organizó?</h3><p>Los números se presentan cronológicamente y cada uno cuenta con una ficha propia.</p><details><summary>Leer más</summary><p>La ficha reúne los datos bibliográficos disponibles, la portada original y la reseña descriptiva. Se procura respetar la información que aparece en cada ejemplar y señalar cualquier dato que requiera comprobación.</p></details></article>
  </div>
 </section>
 <section class="section page-view" id="universidad"><div class="view-heading" data-number="02"><span>La Universidad Nacional de San Agustín</span><button type="button" onclick="showPage('inicio')">← Volver al inicio</button></div>
  <div class="section-title"><span class="num">02</span><h2>La Universidad Nacional de San Agustín</h2></div>
- <div class="introgrid">
-  <div><p class="lead">La Universidad Nacional de San Agustín fue creada por resolución prefectural el 2 de junio de 1827 y quedó instalada el 11 de noviembre de 1828. Conocer su trayectoria permite comprender mejor el contexto institucional en el que circuló la revista.</p></div>
-  <div><p>Esta sección presentará una breve reseña de la historia de la UNSA, su desarrollo institucional y su actividad académica durante los años que abarca la colección, de 1926 a 1958.</p><p class="note">La versión definitiva incorporará fechas, autoridades y datos históricos contrastados con fuentes institucionales y con los propios ejemplares. Así evitaremos incluir información sin verificar.</p></div>
- </div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 36px; margin-top: 18px; line-height: 1.65;">
+  <div>
+    <p style="margin-top: 0;">La Universidad Nacional de San Agustín fue creada por resolución prefectural el 2 de junio de 1827 y quedó instalada el 11 de noviembre de 1828. Adoptó el nombre del santo al establecerse en el antiguo convento de los agustinos, y en su acta fundacional fue reconocida como la "Universidad Nacional del Gran Padre San Agustín".</p>
+    <p style="margin-bottom: 0;">Su origen se vincula con la Academia Lauretana de Ciencias y Artes de Arequipa, fundada el 10 de diciembre de 1821, espacio clave del pensamiento ilustrado y republicano de la ciudad.</p>
+  </div>
+  <div>
+    <p style="margin-top: 0;">Desde entonces, la universidad ha sido centro de la vida intelectual del sur peruano. Por sus aulas pasaron juristas, médicos, científicos y humanistas que marcaron la historia regional y nacional.</p>
+    <p>Entre 1926 y 1958, años que abarca esta colección, la institución consolidó su producción académica. La <em>Revista</em> fue una de sus principales voces, debido a que en ella se difundieron estudios, debates y avances de la comunidad agustina.</p>
+    <div style="border-left: 2px solid #8a3b3b; padding-left: 14px; margin-top: 18px; font-size: 0.88em; opacity: 0.82; line-height: 1.5;">
+      La UNSA es una de las primeras universidades fundadas en la República del Perú. Sus primeras aulas funcionaron en el antiguo convento de San Agustín, de donde toma su nombre.
+    </div>
+  </div>
+</div>
  </section>
 <section class="section page-view" id="comunidad"><div class="view-heading" data-number="03"><span>La comunidad universitaria</span><button type="button" onclick="showPage('inicio')">← Volver al inicio</button></div>
  <div class="section-title"><span class="num">03</span><h2>La comunidad universitaria</h2></div>
- <p class="muted" style="max-width:800px">Una revista universitaria no se construye de manera aislada. En sus páginas participan autoridades, docentes, autores y colaboradores. En esta sección reuniremos a las personas que podamos identificar en los ejemplares.</p>
+ <p class="muted" style="max-width:800px">Este catálogo es fruto del trabajo conjunto de la comunidad agustina. Autoridades, docentes y estudiantes unieron esfuerzos para rescatar y poner en valor la memoria escrita de su universidad.</p>
  <div class="community">
-  <div class="person"><span>Gobierno universitario</span><b>Autoridades</b><p style="font-size:13px">Rectores, decanos y responsables institucionales que aparezcan identificados en la revista.</p></div>
-  <div class="person"><span>Labor académica</span><b>Docentes</b><p style="font-size:13px">Profesores y catedráticos que participaron con artículos, estudios o colaboraciones.</p></div>
-  <div class="person"><span>Producción escrita</span><b>Autores y colaboradores</b><p style="font-size:13px">Personas que aportaron textos, reseñas, discursos u otros materiales publicados.</p></div>
- </div>
- <p class="note" style="margin-top:18px">Los nombres propios y cargos se incorporarán únicamente cuando estén respaldados por la revista o por documentación institucional. También podremos añadir una relación de directores, comités de redacción y consejos editoriales si aparecen en los ejemplares.</p>
+<div class="person"><span>Gobierno universitario</span><b>Autoridades</b><p style="font-size:13px; line-height: 1.5;">
+  Por su respaldo institucional al proyecto.<br><br>
+  <strong>Dr. Richar Alberto Paredes Orué</strong><br>
+  Decano<br><br>
+  <strong>Dr. Vladimir Alfonso Rosas Meneses</strong><br>
+  Vicerrector Académico<br><br>
+  <strong>Dr. Bernardo Ramón Dante de la Gala Velásquez</strong><br>
+  Vicerrector de Investigación<br><br>
+  <strong>Dr. Genaro Edgar Chalco Pacheco</strong><br>
+  Director de la Escuela Profesional de Historia
+</p></div>
+<div class="person"><span>Labor académica</span><b>Docentes</b><p style="font-size:13px; line-height: 1.55;">
+  Por la guía y revisión del trabajo documental.<br><br>
+  <strong>Mg. Mercy Betzabeth Chavez Chavez</strong><br>
+  <strong>Dra. Dany Nori Ticahuanca Quispe</strong>
+</p></div>
+<div class="person"><span>Producción escrita</span><b>Colaboradores</b><p style="font-size:13px; line-height: 1.55;">
+  Estudiantes de la Escuela Profesional de Historia, a cargo de los ejemplares y la elaboración de fichas.<br><br>
+  <strong>Jhojan Russel Gutierrez Quispe</strong><br>
+  <strong>Marianh Eliza Coaquira Muñoz</strong><br>
+  <strong>Bryan Joseph Acarapi Picha</strong><br>
+  <strong>Angel Gabriel Gutierrez Levita</strong><br>
+  <strong>Kevin Steve Mamani Castillo</strong><br>
+  <strong>Clever Mamani Mendoza</strong><br>
+  <strong>Marilyn Eliane Quiña Llactahuamani</strong><br>
+  <strong>Piero Miguel Solorzano Miranda</strong>
+</p></div>
+ <p class="note" style="margin-top:18px">Agradecemos a todas las personas e instancias de la Universidad Nacional de San Agustín que hicieron posible este catálogo con su apoyo, orientación y trabajo.</p>
 </section>
-
 
 <section class="section page-view" id="trayectoria"><div class="view-heading" data-number="04"><span>La revista a través del tiempo</span><button type="button" onclick="showPage('inicio')">← Volver al inicio</button></div>
  <div class="section-title"><span class="num">04</span><h2>La revista a través del tiempo</h2></div>
