@@ -1179,10 +1179,22 @@ window.ENTREPAGINAS_SUPABASE_KEY = "sb_publishable_nSFM_82KXr0SNw4hGQBy8w_pJyaKj
     }
     var secciones = document.querySelectorAll('section');
     secciones.forEach(function(sec) {
-      var banners = sec.querySelectorAll('.page-banner, .section-banner, .hero-banner, .banner');
-      if (banners.length > 1) {
-        for (var j = 1; j < banners.length; j++) {
-          banners[j].style.display = 'none';
+      var botones = sec.querySelectorAll('a, button');
+      var listaBanners = [];
+      botones.forEach(function(btn) {
+        if (btn.textContent.indexOf('Volver al inicio') !== -1) {
+          var el = btn;
+          while (el.parentElement && el.parentElement !== sec) {
+            el = el.parentElement;
+          }
+          if (listaBanners.indexOf(el) === -1) {
+            listaBanners.push(el);
+          }
+        }
+      });
+      if (listaBanners.length > 1) {
+        for (var j = 1; j < listaBanners.length; j++) {
+          listaBanners[j].style.display = 'none';
         }
       }
     });
