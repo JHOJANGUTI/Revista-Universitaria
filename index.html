@@ -1210,6 +1210,19 @@ window.ENTREPAGINAS_SUPABASE_KEY = "sb_publishable_nSFM_82KXr0SNw4hGQBy8w_pJyaKj
     line-height: 1.55 !important;
   }
 </style>
+<style>
+  #presentacion *, #universidad *, #comunidad *, #proyecto *, .person *, .introgrid * {
+    white-space: normal !important;
+    text-align: left !important;
+    text-indent: 0 !important;
+    word-spacing: normal !important;
+  }
+  #presentacion p, #universidad p {
+    display: block !important;
+    margin: 0 0 14px 0 !important;
+    line-height: 1.55 !important;
+  }
+</style>
 <script>
   function restoreDynamicSectionText(){}
   setInterval(function() {
@@ -1245,15 +1258,16 @@ window.ENTREPAGINAS_SUPABASE_KEY = "sb_publishable_nSFM_82KXr0SNw4hGQBy8w_pJyaKj
         }
       });
     });
-       var authBox = document.querySelector('.person');
+    var authBox = document.querySelector('.person');
     if (authBox && authBox.textContent.indexOf('Richar Alberto') !== -1 && !authBox.dataset.limpio) {
       authBox.dataset.limpio = '1';
       authBox.innerHTML = '<span>Gobierno universitario</span><b>Autoridades</b>' +
-        '<p>Por su respaldo institucional al proyecto.</p>' +
-        '<p>Dr. Richar Alberto Paredes Orué<br>Decano</p>' +
-        '<p>Dr. Vladimir Alfonso Rosas Meneses<br>Vicerrector Académico</p>' +
-        '<p>Dr. Bernardo Ramón Dante de la Gala Velásquez<br>Vicerrector de Investigación</p>' +
-        '<p>Dr. Genaro Edgar Chalco Pacheco<br>Director de la Escuela Profesional de Historia</p>';
+        '<p style="font-size:13px; font-family:inherit; line-height:1.5; margin:0;">' +
+        'Por su respaldo institucional al proyecto.<br><br>' +
+        'Dr. Richar Alberto Paredes Orué<br>Decano<br><br>' +
+        'Dr. Vladimir Alfonso Rosas Meneses<br>Vicerrector Académico<br><br>' +
+        'Dr. Bernardo Ramón Dante de la Gala Velásquez<br>Vicerrector de Investigación<br><br>' +
+        'Dr. Genaro Edgar Chalco Pacheco<br>Director de la Escuela Profesional de Historia</p>';
     }
   }, 300);
 </script>
