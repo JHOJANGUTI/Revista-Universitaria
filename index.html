@@ -328,7 +328,10 @@ body:not(.admin-mode) .note{ }
 <nav class="site-nav"><a href="#inicio" data-page="inicio" class="nav-active">Inicio</a><a href="#proyecto" data-page="proyecto">El proyecto</a><a href="#universidad" data-page="universidad">La UNSA</a><a href="#comunidad" data-page="comunidad">Comunidad</a><a href="#trayectoria" data-page="trayectoria">Trayectoria</a><a href="#catalogo" data-page="catalogo">Ejemplares</a><a href="#indice" data-page="indice">Índice propio</a></nav><div class="actions"><button class="btn light" onclick="document.getElementById('backupIn').click()">Importar respaldo</button><button class="btn light" onclick="exportBackup()">Descargar respaldo</button><button class="btn" onclick="window.print()">Imprimir / PDF</button><input id="backupIn" type="file" accept=".json,.gz,application/json,application/gzip" hidden onchange="importBackup(event)"></div></header>
 <div class="wrap visual-global-tools"><button type="button" onclick="openBackgroundEditor()">Personalizar fondo</button></div>
 <main class="wrap">
-<div id="homeView" class="page-view page-visible"><section class="hero"><div><div class="kicker">Universidad Nacional de San Agustín · Arequipa, Perú</div><h1>Revista<br>Universitaria</h1><div class="sub">Memoria intelectual y patrimonio documental</div><p>Catálogo histórico y documental de la <i>Catálogo de la Revista de la Universidad Nacional de San Agustín</i>, 1926–1958.</p><p class="muted">Tres décadas de pensamiento universitario arequipeño, reunidas para su estudio y consulta.</p></div><div class="art"><div class="seal">UNIVERSIDAD NACIONAL<br>DE SAN AGUSTÍN</div><div class="building"></div></div></section>
+<div id="homeView" class="page-view page-visible"><section class="hero"><div><div class="kicker">Universidad Nacional de San Agustín · Arequipa, Perú</div><h1>Revista<br>Universitaria</h1><div class="sub">Memoria intelectual y patrimonio documental</div><p>Catálogo histórico y documental de la <i>Catálogo de la Revista de la Universidad Nacional de San Agustín</i>, 1926–1958.</p><p class="muted">Tres décadas de pensamiento universitario arequipeño, reunidas para su estudio y consulta.</p></div><div class="art" style="display:flex; justify-content:center; align-items:center; background:transparent; border:none; box-shadow:none;">
+  <img src="logo_unsa.png" alt="Escudo clásico UNSA" style="max-width:260px; width:100%; height:auto; object-fit:contain;">
+</div>
+</section>
 <div class="stats"><div class="stat"><b>39</b><span>Ejemplares de la colección</span></div><div class="stat"><b>1926</b><span>Primer año registrado</span></div><div class="stat"><b>1958</b><span>Último año registrado</span></div></div>
 <<section class="section" id="presentacion">
   <div class="section-title"><span class="num">01</span><h2>Presentación</h2></div>
@@ -1174,6 +1177,21 @@ window.ENTREPAGINAS_SUPABASE_KEY = "sb_publishable_nSFM_82KXr0SNw4hGQBy8w_pJyaKj
         avisos[i].style.display = 'none';
       }
     }
+    var secciones = document.querySelectorAll('section');
+    secciones.forEach(function(sec) {
+      var vistos = {};
+      var hijos = sec.children;
+      for (var j = 0; j < hijos.length; j++) {
+        var texto = hijos[j].textContent.trim();
+        if (texto.indexOf('Volver al inicio') !== -1) {
+          if (vistos[texto]) {
+            hijos[j].style.display = 'none';
+          } else {
+            vistos[texto] = true;
+          }
+        }
+      }
+    });
   }, 300);
 </script>
 </body></html>
