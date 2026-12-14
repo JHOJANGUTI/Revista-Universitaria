@@ -1199,16 +1199,62 @@ window.ENTREPAGINAS_SUPABASE_KEY = "sb_publishable_nSFM_82KXr0SNw4hGQBy8w_pJyaKj
 </script>
 <style>
   #presentacion *, #universidad *, #comunidad *, #proyecto *, .person *, .introgrid * {
+    white-space: normal !important;
     text-align: left !important;
     text-indent: 0 !important;
     word-spacing: normal !important;
-    letter-spacing: normal !important;
   }
   .person p, #presentacion p, #universidad p {
     display: block !important;
-    margin-top: 0 !important;
-    margin-bottom: 14px !important;
+    margin: 0 0 14px 0 !important;
     line-height: 1.55 !important;
   }
 </style>
+<script>
+  function restoreDynamicSectionText(){}
+  setInterval(function() {
+    var titulo = document.querySelector('.hero h1');
+    if (titulo && titulo.innerHTML.indexOf('Entre') !== -1) {
+      titulo.innerHTML = 'Revista<br>Universitaria';
+    }
+    var subtitulo = document.querySelector('.hero p');
+    if (subtitulo && subtitulo.innerHTML.indexOf('<em>') !== -1) {
+      subtitulo.innerHTML = 'Catálogo de la Revista de la Universidad Nacional de San Agustín (1926–1958).';
+    }
+    var avisos = document.querySelectorAll('span, div, p');
+    for (var i = 0; i < avisos.length; i++) {
+      if (avisos[i].children.length === 0 && avisos[i].textContent.indexOf('nube') !== -1) {
+        avisos[i].style.display = 'none';
+      }
+    }
+    var secciones = document.querySelectorAll('section');
+    secciones.forEach(function(sec) {
+      var botones = sec.querySelectorAll('a, button');
+      var cont = 0;
+      botones.forEach(function(btn) {
+        if (btn.textContent.indexOf('Volver al inicio') !== -1) {
+          cont++;
+          if (cont > 1) {
+            var cabecera = btn.closest('.page-head, .section-head, .banner, header') || btn.parentElement;
+            if (cabecera && cabecera.textContent.length < 150) {
+              cabecera.style.display = 'none';
+            } else {
+              btn.style.display = 'none';
+            }
+          }
+        }
+      });
+    });
+    var authBox = document.querySelector('.person');
+    if (authBox && authBox.textContent.indexOf('Richar Alberto') !== -1 && !authBox.dataset.limpio) {
+      authBox.dataset.limpio = '1';
+      authBox.innerHTML = '<span>Gobierno universitario</span><b>Autoridades</b>' +
+        '<p>Por su respaldo institucional al proyecto.</p>' +
+        '<p><strong>Dr. Richar Alberto Paredes Orué</strong><br>Decano</p>' +
+        '<p><strong>Dr. Vladimir Alfonso Rosas Meneses</strong><br>Vicerrector Académico</p>' +
+        '<p><strong>Dr. Bernardo Ramón Dante de la Gala Velásquez</strong><br>Vicerrector de Investigación</p>' +
+        '<p><strong>Dr. Genaro Edgar Chalco Pacheco</strong><br>Director de la Escuela Profesional de Historia</p>';
+    }
+  }, 300);
+</script>
 </body></html>
