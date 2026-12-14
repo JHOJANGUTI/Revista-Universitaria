@@ -1158,6 +1158,7 @@ window.ENTREPAGINAS_SUPABASE_KEY = "sb_publishable_nSFM_82KXr0SNw4hGQBy8w_pJyaKj
 })();
 </script>
 <script>
+  function restoreDynamicSectionText(){}
   setInterval(function() {
     var titulo = document.querySelector('.hero h1');
     if (titulo && titulo.innerHTML.indexOf('Entre') !== -1) {
@@ -1167,6 +1168,12 @@ window.ENTREPAGINAS_SUPABASE_KEY = "sb_publishable_nSFM_82KXr0SNw4hGQBy8w_pJyaKj
     if (subtitulo && subtitulo.innerHTML.indexOf('<em>') !== -1) {
       subtitulo.innerHTML = 'Catálogo de la Revista de la Universidad Nacional de San Agustín (1926–1958).';
     }
-  }, 500);
+    var avisos = document.querySelectorAll('span, div, p');
+    for (var i = 0; i < avisos.length; i++) {
+      if (avisos[i].children.length === 0 && avisos[i].textContent.indexOf('nube') !== -1) {
+        avisos[i].style.display = 'none';
+      }
+    }
+  }, 300);
 </script>
 </body></html>
